@@ -7,59 +7,42 @@ import { Student } from '../models/student';
 })
 export class StudentService {
 
-  private students: Student[] = this.loadStudents();
+  // In-memory student array
+  private students: Student[] = [
+    {
+      id: 1,
+      fullName: 'Rahul Kumar',
+      email: 'rahul@gmail.com',
+      course: 'java',
+      age: 22
+    },
+    {
+      id: 2,
+      fullName: 'Priya Sharma',
+      email: 'priya@gmail.com',
+      course: 'angular',
+      age: 23
+    }
+  ];
 
-  private nextId = this.getNextId();
+  private nextId = 3;
 
-  // Student List Observable
-  private studentSubject = new BehaviorSubject<Student[]>(this.students);
+  private studentSubject =
+    new BehaviorSubject<Student[]>([...this.students]);
+
   students$ = this.studentSubject.asObservable();
 
-  // Selected Student Observable
   private selectedStudentSubject =
     new BehaviorSubject<Student | null>(null);
 
   selectedStudent$ = this.selectedStudentSubject.asObservable();
 
-  // Load Students from Local Storage
-  private loadStudents(): Student[] {
-
-    const saved = localStorage.getItem('students');
-
-    return saved ? JSON.parse(saved) : [
-      {
-        id: 1,
-        fullName: 'Rahul Kumar',
-        email: 'rahul@gmail.com',
-        course: 'java',
-        age: 22
-      },
-      {
-        id: 2,
-        fullName: 'Priya Sharma',
-        email: 'priya@gmail.com',
-        course: 'angular',
-        age: 23
-      }
-    ];
-
-  }
-
-  // Generate Next ID
-  private getNextId(): number {
-
-    return this.students.length
-      ? Math.max(...this.students.map(s => s.id)) + 1
-      : 1;
-
-  }
-
-  // Get All Students
+  // Get all students
   getStudents(): Student[] {
-    return this.students;
+    return [...this.students];
   }
 
-  // Add Student
+  // Add student
   addStudent(student: Omit<Student, 'id'>): void {
 
     const newStudent: Student = {
@@ -69,11 +52,10 @@ export class StudentService {
 
     this.students.push(newStudent);
 
-    this.saveStudents();
-
+    this.updateStudentList();
   }
 
-  // Update Student
+  // Update student
   updateStudent(updatedStudent: Student): void {
 
     this.students = this.students.map(student =>
@@ -82,38 +64,26 @@ export class StudentService {
         : student
     );
 
-    this.saveStudents();
-
+    this.updateStudentList();
   }
 
-  // Delete Student
+  // Delete student
   deleteStudent(id: number): void {
 
     this.students = this.students.filter(
       student => student.id !== id
     );
 
-    this.saveStudents();
-
+    this.updateStudentList();
   }
 
-  // Select Student for Editing or Clear Selection
+  // Select student for editing
   selectStudent(student: Student | null): void {
-
     this.selectedStudentSubject.next(student);
-
   }
 
-  // Save Students to Local Storage
-  private saveStudents(): void {
-
-    localStorage.setItem(
-      'students',
-      JSON.stringify(this.students)
-    );
-
+  // Update observable student list
+  private updateStudentList(): void {
     this.studentSubject.next([...this.students]);
-
   }
-
 }
