@@ -1,0 +1,247 @@
+
+<div class="dashboard">
+
+  <h1>Student Management Dashboard</h1>
+  <p class="subtitle">Manage your students easily</p>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="success-message" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+
+  <!-- DASHBOARD CARDS -->
+  <div class="dashboard-cards">
+
+    <!-- TOTAL STUDENTS -->
+    <div class="card">
+      <h3>Total Students</h3>
+      <p>{{ totalStudents }}</p>
+    </div>
+
+    <!-- TOTAL COURSES -->
+    <div class="card">
+      <h3>Total Courses</h3>
+      <p>{{ totalCourses }}</p>
+    </div>
+
+    <!-- RECENTLY ADDED STUDENT -->
+    <div class="card">
+      <h3>Recently Added Student</h3>
+
+      <p *ngIf="latestStudent">
+        {{ latestStudent.fullName }}
+      </p>
+
+      <p *ngIf="!latestStudent">
+        No students yet
+      </p>
+    </div>
+
+  </div>
+
+  <!-- STUDENT LIST SECTION -->
+  <div class="student-list-section">
+
+    <h2>Student List</h2>
+
+    <!-- SEARCH -->
+    <input
+      type="text"
+      placeholder="Search by name, email or course..."
+      [(ngModel)]="searchText"
+      (input)="searchStudent()"
+      class="search-input"
+    >
+
+    <!-- STUDENT TABLE -->
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Age</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let student of students">
+
+            <td>{{ student.id }}</td>
+            <td>{{ student.fullName }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.course }}</td>
+            <td>{{ student.age }}</td>
+
+            <td>
+
+              <button
+                class="edit-btn"
+                (click)="openEditPopup(student)">
+                Edit
+              </button>
+
+              <button
+                class="delete-btn"
+                (click)="requestDelete(student.id)">
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+          <tr *ngIf="students.length === 0">
+            <td colspan="6" class="no-data">
+              No students found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- EDIT STUDENT POPUP -->
+  <div class="popup-overlay" *ngIf="showEditPopup">
+
+    <div class="popup-box">
+
+      <h2>Edit Student</h2>
+
+      <form #editForm="ngForm" (ngSubmit)="updateStudent()">
+
+        <!-- FULL NAME -->
+        <label>Full Name</label>
+
+        <input
+          type="text"
+          name="fullName"
+          [(ngModel)]="editStudentData.fullName"
+          required
+          minlength="3"
+          #fullName="ngModel"
+        >
+
+        <small class="error"
+          *ngIf="fullName.invalid && fullName.touched">
+          Name must contain at least 3 characters.
+        </small>
+
+        <!-- EMAIL -->
+        <label>Email</label>
+
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="editStudentData.email"
+          required
+          email
+          #email="ngModel"
+        >
+
+        <small class="error"
+          *ngIf="email.invalid && email.touched">
+          Enter a valid email address.
+        </small>
+
+        <!-- COURSE -->
+        <label>Course</label>
+
+        <input
+          type="text"
+          name="course"
+          [(ngModel)]="editStudentData.course"
+          required
+          #course="ngModel"
+        >
+
+        <small class="error"
+          *ngIf="course.invalid && course.touched">
+          Course is required.
+        </small>
+
+        <!-- AGE -->
+        <label>Age</label>
+
+        <input
+          type="number"
+          name="age"
+          [(ngModel)]="editStudentData.age"
+          required
+          min="18"
+          max="60"
+          #age="ngModel"
+        >
+
+        <small class="error"
+          *ngIf="age.invalid && age.touched">
+          Age must be between 18 and 60.
+        </small>
+
+        <!-- BUTTONS -->
+        <div class="popup-buttons">
+
+          <button
+            type="button"
+            class="cancel-btn"
+            (click)="closeEditPopup()">
+            Cancel
+          </button>
+
+          <button
+            type="submit"
+            class="confirm-btn"
+            [disabled]="editForm.invalid">
+            Update Student
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <!-- DELETE CONFIRMATION POPUP -->
+  <div class="popup-overlay" *ngIf="showDeletePopup">
+
+    <div class="popup-box">
+
+      <h2>Delete Student?</h2>
+
+      <p>Are you sure you want to delete this student?</p>
+
+      <div class="popup-buttons">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          (click)="cancelDelete()">
+          Cancel
+        </button>
+
+        <button
+          type="button"
+          class="confirm-btn"
+          (click)="confirmDelete()">
+          Yes, Delete
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

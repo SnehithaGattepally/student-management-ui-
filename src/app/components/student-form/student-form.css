@@ -1,0 +1,98 @@
+/* Student Form Container */
+.student-form {
+  background-color: white;
+  border: 2px solid #93c5fd;
+  border-radius: 12px;
+  padding: 25px;
+  margin: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Form Heading */
+.student-form h2 {
+  color: #123568;
+  background-color: #dbeafe;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 0;
+}
+
+/* Labels */
+.student-form label {
+  display: block;
+  font-weight: bold;
+  margin-top: 15px;
+  color: #1e3a8a;
+}
+
+/* Input Fields */
+.student-form input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.student-form input:focus {
+  outline: none;
+  border: 2px solid #2563eb;
+}
+
+/* Buttons */
+.student-form button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  margin-top: 20px;
+  margin-right: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.student-form button:hover {
+  background-color: #123568;
+}
+
+/* Validation Error */
+.error {
+  color: #dc2626;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+/* Disabled Button */
+.student-form button:disabled {
+  background-color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Success Notification */
+.success-message {
+  display: block;
+  background-color: #dcfce7;
+  color: #166534;
+  border: 2px solid #86efac;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-weight: bold;
+  font-size: 16px;
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* Notification Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
